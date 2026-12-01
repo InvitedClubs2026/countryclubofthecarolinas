@@ -181,34 +181,6 @@ nav ul a:hover{color:#fff}
 .card p{font-size:15.5px;line-height:1.7}
 .card .price{font-family:var(--serif);font-size:20px;color:var(--gold-700);font-style:italic;margin-top:14px}
 
-/* two futures */
-.futures{background:var(--green-900);color:#fff}
-.futures .head p{color:rgba(255,255,255,.84)}
-.switch{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px;position:relative;margin-bottom:48px}
-.switch button{position:relative;z-index:1;border:none;background:transparent;color:rgba(255,255,255,.75);font:600 14px var(--sans);letter-spacing:.06em;padding:14px 28px;border-radius:999px;cursor:pointer;transition:color .4s var(--ease)}
-.switch button[aria-pressed="true"]{color:var(--green-900)}
-.switch .pill{position:absolute;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--gold-lt);transition:transform .55s var(--ease),width .55s var(--ease),background .55s var(--ease)}
-.futures.end .switch .pill{background:#d9d4ca}
-.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1600px}
-.fc{position:relative;min-height:220px}
-.fc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
-.futures.end .fc .in{transform:rotateY(180deg)}
-.fgrid .fc:nth-child(2) .in{transition-delay:.04s}.fgrid .fc:nth-child(3) .in{transition-delay:.08s}.fgrid .fc:nth-child(4) .in{transition-delay:.12s}.fgrid .fc:nth-child(5) .in{transition-delay:.16s}.fgrid .fc:nth-child(6) .in{transition-delay:.2s}.fgrid .fc:nth-child(7) .in{transition-delay:.24s}.fgrid .fc:nth-child(8) .in{transition-delay:.28s}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;padding:26px 24px;display:flex;flex-direction:column}
-.face.keep{background:var(--green-700);border-top:4px solid var(--gold)}
-.face.lose{background:#2b302e;border-top:4px solid #6b736f;transform:rotateY(180deg)}
-.face .k{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt)}
-.face.lose .k{color:#a9b0ac}
-.face h4{color:#fff;font-size:25px;margin:12px 0 10px;line-height:1.15}
-.face p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.84)}
-.face.lose p{color:rgba(255,255,255,.62)}
-.face .ic{margin-top:auto;padding-top:14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.face.keep .ic{color:var(--gold-lt)}
-.face.lose .ic{color:#a9b0ac}
-.futures .fine{margin-top:40px;font-size:13px;color:rgba(255,255,255,.55);max-width:90ch;line-height:1.7}
-.futures .msg{margin-top:44px;font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,36px);color:#fff;min-height:1.3em;transition:opacity .4s var(--ease)}
-.futures .msg span{color:var(--gold-lt)}
-
 /* faq */
 .faq{background:var(--cream)}
 .faq .list{max-width:860px;margin:0 auto;border-top:2px solid var(--green)}
@@ -313,10 +285,6 @@ nav.solid::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:
 .band .rule,.rule.tt-rule{height:5px;width:90px;background:url(./tartan.jpg) 0 0/80px repeat}
 .chap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url(./tartan.jpg) 0 0/48px repeat;z-index:2}
 .value::before{height:14px;background:url(./tartan.jpg) 0 0/56px repeat}
-.futures{position:relative;overflow:hidden}
-.futures::before{content:"";position:absolute;inset:0;background:url(./tartan.jpg) 0 0/240px repeat;opacity:.07;pointer-events:none}
-.futures::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url(./tartan.jpg) 0 0/56px repeat}
-.futures .wrap{position:relative}
 .cta{border-top:none;position:relative}
 .cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:url(./tartan.jpg) 0 0/48px repeat}
 footer{border-top:none;position:relative}
@@ -433,35 +401,127 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;bac
 </section>
 
 
-<section class="sec futures dark" id="decision">
+<!-- ===== DECISION SECTION v2 (auto-play compare) ===== -->
+<style>
+.dx{background:var(--green-900);color:#fff;position:relative;overflow:hidden;padding:120px 0}
+.dx::before{content:"";position:absolute;inset:0;background:url(./tartan.jpg) 0 0/240px repeat;opacity:.07;pointer-events:none}
+.dx::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url(./tartan.jpg) 0 0/56px repeat}
+.dx .wrap{position:relative}
+.dx .top{text-align:center;max-width:760px;margin:0 auto 44px}
+.dx .top .eyebrow{color:var(--gold-lt)}
+.dx .top .rule{margin:22px auto 26px;height:5px;width:90px;background:url(./tartan.jpg) 0 0/80px repeat}
+.dx h2{color:#fff}
+.dx .top p{font-size:19px;line-height:1.7;color:rgba(255,255,255,.84);margin-top:18px}
+/* status bar */
+.dx .status{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 28px;flex-wrap:wrap}
+.dx .msg{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.2;text-align:center;min-height:1.3em;transition:opacity .45s var(--ease)}
+.dx .msg.lose{color:#d9d4ca}.dx .msg.gain{color:var(--gold-lt)}
+.dx .ctrl{display:flex;justify-content:center;gap:10px;margin-bottom:34px}
+.dx .ctrl button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);font:600 13px var(--sans);letter-spacing:.06em;padding:11px 20px;border-radius:999px;cursor:pointer;transition:all .3s var(--ease)}
+.dx .ctrl button[aria-pressed="true"]{background:var(--gold-lt);border-color:var(--gold-lt);color:var(--green-900)}
+.dx .ctrl button.ghost{background:transparent}
+.dx .bar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;max-width:520px;margin:0 auto 40px;overflow:hidden}
+.dx .bar i{display:block;height:100%;width:0;background:var(--gold-lt)}
+/* table */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;background:rgba(255,255,255,.03);border-radius:4px;overflow:hidden}
+.cmp th,.cmp td{padding:20px 22px;text-align:left;vertical-align:middle;border-bottom:1px solid rgba(255,255,255,.1);transition:background .6s var(--ease),color .6s var(--ease),opacity .6s var(--ease)}
+.cmp thead th{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(255,255,255,.05)}
+.cmp th:first-child{width:24%}.cmp th:nth-child(2),.cmp th:nth-child(3){width:38%}
+.cmp td:first-child{font-family:var(--serif);font-size:21px;color:#fff}
+.cmp td.keep,.cmp td.end{color:rgba(255,255,255,.45)}
+.cmp td .c{display:flex;align-items:flex-start;gap:12px}
+.cmp td .ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;margin-top:1px;font:700 12px var(--sans);opacity:0;transform:scale(.4);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.cmp td.keep .ic{background:var(--gold-lt);color:var(--green-900)}
+.cmp td.end .ic{background:#6b736f;color:#fff}
+/* column lit states */
+.dx.s-lose thead th.h-end{background:#3a403d;color:#fff}
+.dx.s-lose td.end.on{background:rgba(255,255,255,.06);color:#e9e6e0}
+.dx.s-lose td.end.on .ic{opacity:1;transform:none}
+.dx.s-lose td.end.on .t{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+.dx.s-gain thead th.h-keep{background:var(--gold-lt);color:var(--green-900)}
+.dx.s-gain td.keep.on{background:rgba(226,201,157,.12);color:#fff}
+.dx.s-gain td.keep.on .ic{opacity:1;transform:none}
+.dx.s-gain td.end{opacity:.45}
+.dx .fine{margin-top:36px;font-size:13px;color:rgba(255,255,255,.55);max-width:90ch;line-height:1.7}
+@media (max-width:760px){
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr{display:block;width:100%}
+  .cmp tr{padding:8px 0 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .cmp td{display:block;border:none;padding:8px 18px}
+  .cmp td:first-child{padding-top:16px}
+  .cmp td.keep::before,.cmp td.end::before{display:block;font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px;color:rgba(255,255,255,.5)}
+  .cmp td.keep::before{content:"Retain the agreement"}
+  .cmp td.end::before{content:"End the agreement"}
+  .dx{padding:88px 0}
+}
+@media (prefers-reduced-motion:reduce){.cmp td .ic{transition:none}}
+</style>
+
+<section class="dx s-lose" id="decision">
   <div class="wrap">
-    <div class="head rv">
-      <div>
-        <div class="eyebrow">Understanding Your Decision</div>
-        <div class="rule"></div>
-        <h2>One Decision. <em class="i">Two Different Futures.</em></h2>
-      </div>
-      <p>Tap below to see how your resident benefits compare if the agreement stays in place, and if it ends.</p>
+    <div class="top rv">
+      <div class="eyebrow">Understanding Your Decision</div>
+      <div class="rule"></div>
+      <h2>One Decision. <em class="i">Two Different Futures.</em></h2>
+      <p>Here is how the proposed resident partnership compares with ending the mandatory agreement.</p>
     </div>
-    <div class="switch rv" role="group" aria-label="Compare futures">
-      <span class="pill" id="pill"></span>
-      <button type="button" id="bKeep" aria-pressed="true">Keep the Partnership</button>
-      <button type="button" id="bEnd" aria-pressed="false">End the Agreement</button>
+    <div class="msg lose" id="dxMsg" aria-live="polite">If the agreement ends, here's what goes away.</div>
+    <div class="bar"><i id="dxBar"></i></div>
+    <div class="ctrl" role="group" aria-label="Compare futures">
+      <button type="button" id="dxEnd" aria-pressed="true">End the Agreement</button>
+      <button type="button" id="dxKeep" aria-pressed="false">Retain the Agreement</button>
+      <button type="button" class="ghost" id="dxReplay">Replay</button>
     </div>
-    <div class="fgrid" id="fgrid">
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Dues Savings</div><h4>$40 a Month</h4><p>On eligible membership categories.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Dues Savings</div><h4>Discount Ends</h4><p>Resident-specific dues discounts end.</p><div class="ic">No longer offered</div></div></div></div>
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Community Membership</div><h4>$250 Monthly Option</h4><p>Social, dining and fitness, close to home.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Community Membership</div><h4>Not Offered</h4><p>The resident-specific option is not available.</p><div class="ic">No longer offered</div></div></div></div>
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Senior Longevity</div><h4>Base Dues Waived</h4><p>For eligible Senior Resident Dining XLife Members.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Senior Longevity</div><h4>Not Offered</h4><p>The proposed resident option is not available.</p><div class="ic">No longer offered</div></div></div></div>
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Initiation Fees</div><h4>10% Off</h4><p>Posted initiation fees for residents.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Initiation Fees</div><h4>Discount Ends</h4><p>Resident-specific initiation discount ends.</p><div class="ic">No longer offered</div></div></div></div>
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Waitlist Access</div><h4>Front of the Line</h4><p>Priority placement on category waitlists.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Waitlist Access</div><h4>End of the Line</h4><p>Standard placement at the end of waitlists.</p><div class="ic">No longer offered</div></div></div></div>
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Homebuyer Opportunity</div><h4>30-Day Golf Path</h4><p>Conditional Full Golf Membership acquisition for qualifying buyers.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Homebuyer Opportunity</div><h4>Priority Ends</h4><p>Resident-specific homebuyer priority ends.</p><div class="ic">No longer offered</div></div></div></div>
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Community Gatherings</div><h4>Four a Year</h4><p>Quarterly Club-hosted events for Firethorne.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Community Gatherings</div><h4>Commitment Ends</h4><p>The resident-specific event commitment ends.</p><div class="ic">No longer offered</div></div></div></div>
-      <div class="fc rv"><div class="in"><div class="face keep"><div class="k">Pond Area</div><h4>Irrigation &amp; Care</h4><p>Proposed improvements near Hole 9.</p><div class="ic">Included</div></div><div class="face lose"><div class="k">Pond Area</div><h4>Not Offered</h4><p>The proposed partnership commitment is no longer offered.</p><div class="ic">No longer offered</div></div></div></div>
-    </div>
-    <div class="msg" id="msg">Eight benefits. <span>One community, kept together.</span></div>
+    <table class="cmp">
+      <thead><tr><th>Resident benefit</th><th class="h-keep">Retain the agreement</th><th class="h-end">End the agreement</th></tr></thead>
+      <tbody id="dxRows"></tbody>
+    </table>
     <p class="fine">Ending the agreement would remove the mandatory membership requirement, subject to the governing documents and ballot terms. Individual membership obligations, voluntary membership options and the timing of changes should be confirmed with the Club and HOA. No prediction of home values is made.</p>
   </div>
 </section>
+
+<script>
+{
+const rows=[
+ ['Dues savings','$40 monthly on eligible categories','Resident-specific discounts end'],
+ ['Community Membership','Proposed $250 monthly option','Resident-specific option not offered'],
+ ['Senior longevity benefit','Base dues waived for eligible Senior Resident Dining XLife Members','Proposed resident option not offered'],
+ ['Initiation fees','10% off posted fees','Resident-specific discount ends'],
+ ['Waitlist access','Front-of-list priority','Standard placement at the end of waitlists'],
+ ['Community gatherings','Quarterly Club-hosted events','Resident-specific event commitment ends'],
+ ['Pond area','Proposed irrigation and maintenance','Proposed partnership commitment no longer offered']];
+const tb=document.getElementById('dxRows');
+tb.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="keep"><div class="c"><span class="ic">&#10003;</span><span class="t">${r[1]}</span></div></td><td class="end"><div class="c"><span class="ic">&#10005;</span><span class="t">${r[2]}</span></div></td></tr>`).join('');
+const sec=document.getElementById('decision'),msg=document.getElementById('dxMsg'),bar=document.getElementById('dxBar'),
+ bE=document.getElementById('dxEnd'),bK=document.getElementById('dxKeep'),bR=document.getElementById('dxReplay');
+const keep=[...tb.querySelectorAll('td.keep')],end=[...tb.querySelectorAll('td.end')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers=[],started=false;
+function clear(){timers.forEach(clearTimeout);timers=[];bar.style.transition='none';bar.style.width='0'}
+function setMsg(t,cls){msg.style.opacity=0;timers.push(setTimeout(()=>{msg.textContent=t;msg.className='msg '+cls;msg.style.opacity=1},350))}
+function show(mode,animate){
+  sec.classList.toggle('s-lose',mode==='lose');sec.classList.toggle('s-gain',mode==='gain');
+  bE.setAttribute('aria-pressed',mode==='lose');bK.setAttribute('aria-pressed',mode==='gain');
+  const cells=mode==='lose'?end:keep;[...keep,...end].forEach(c=>c.classList.remove('on'));
+  setMsg(mode==='lose'?"If the agreement ends, here's what goes away.":'Retain the agreement, and every benefit stays.',mode);
+  if(!animate||still){cells.forEach(c=>c.classList.add('on'));return}
+  cells.forEach((c,i)=>timers.push(setTimeout(()=>c.classList.add('on'),500+i*450)));
+}
+function play(){
+  clear();show('lose',true);
+  const T1=500+end.length*450+2200, T2=T1+500+keep.length*450+600;
+  requestAnimationFrame(()=>{bar.style.transition=`width ${T2}ms linear`;bar.style.width='100%'});
+  timers.push(setTimeout(()=>show('gain',true),T1));
+}
+bE.addEventListener('click',()=>{clear();show('lose',false)});
+bK.addEventListener('click',()=>{clear();show('gain',false)});
+bR.addEventListener('click',play);
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;play();ob.disconnect()}}),{threshold:.35});
+ob.observe(sec);
+}
+</script>
+<!-- ===== /DECISION SECTION v2 ===== -->
+
 
 <section class="value dark" id="benefits">
   <img class="bgmark" src="./ccoc-mark-white.svg" alt="" aria-hidden="true">
@@ -635,13 +695,6 @@ bg.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));
 mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);lb.classList.remove('on')}});
 
-// two futures toggle
-const sec=document.getElementById('decision'),bK=document.getElementById('bKeep'),bE=document.getElementById('bEnd'),pill=document.getElementById('pill'),msg=document.getElementById('msg');
-function place(b){pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+(b.offsetLeft-6)+'px)'}
-function setF(end){sec.classList.toggle('end',end);bK.setAttribute('aria-pressed',!end);bE.setAttribute('aria-pressed',end);place(end?bE:bK);
-  msg.style.opacity=0;setTimeout(()=>{msg.innerHTML=end?'Eight benefits. <span>Gone with one vote.</span>':'Eight benefits. <span>One community, kept together.</span>';msg.style.opacity=1},300)}
-bK.addEventListener('click',()=>setF(false));bE.addEventListener('click',()=>setF(true));
-addEventListener('load',()=>place(bK));addEventListener('resize',()=>place(sec.classList.contains('end')?bE:bK));
 
 // photo fades (staggered)
 document.querySelectorAll('.fade').forEach((f,n)=>{const im=[...f.querySelectorAll('img')];if(im.length<2||reduce)return;let i=0;
